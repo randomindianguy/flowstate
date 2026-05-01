@@ -1,0 +1,104 @@
+/**
+ * Flowstate pitch — globals.css
+ *
+ * Palette and type extracted from flowstatehq.com (April 2026 capture):
+ *   - Pure white background, mint/sage accent (#DCEFDC), pure black primary text
+ *   - Editorial serif headlines (Fraunces, mirroring their refined display serif)
+ *   - Clean geometric sans body (Inter)
+ *   - Mono for timecodes / numerals (Geist Mono)
+ *   - Italic-muted-gray treatment for emphasis words (mirrors their "AI Agents
+ *     [italic-gray]that[/] Watch Videos" hero pattern)
+ */
+
+@import "tailwindcss";
+
+:root {
+  /* Surfaces */
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-tint: #f7fbf6;        /* faintly mint-washed alt surface */
+
+  /* Mint / sage accent (matched to flowstatehq nav band + Book A Demo pill) */
+  --mint: #dcefdc;
+  --mint-deep: #c9e3c9;
+  --mint-shadow: #b6d7b6;
+
+  /* Type */
+  --fg: #0a0a0a;
+  --fg-soft: #1f1f1f;
+  --muted: #6b6b6b;
+  --muted-faint: #a3a3a3;
+
+  /* Lines */
+  --border: #e5e5e2;
+  --border-strong: #cfcfca;
+
+  /* Interactive */
+  --accent: #0a0a0a;              /* primary CTA = solid black, mirrors their "Try Our Search" */
+  --accent-fg: #ffffff;
+  --hover: #f4f4f1;
+
+  /* Fonts (variables wired in layout.tsx) */
+  --font-serif: var(--font-fraunces), "Times New Roman", Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv02", "cv11";
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--mint-deep);
+  color: var(--fg);
+}
+
+/* Editorial serif — used for hero + section headers */
+.font-serif {
+  font-family: var(--font-serif);
+  font-feature-settings: "ss01", "ss02", "liga";
+  letter-spacing: -0.015em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Italic-muted-gray emphasis word — mirrors their "[italic]that[/]" treatment */
+.italic-muted {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: var(--muted-faint);
+  font-weight: 400;
+}
+
+/* Smooth scrolling for anchor links from the scrubber */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
+}
+
+/* Fine-tune table appearance */
+table {
+  border-collapse: collapse;
+}
+
+/* Section markers — small caps, mono, muted */
+.section-marker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
